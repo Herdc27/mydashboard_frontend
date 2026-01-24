@@ -17,7 +17,7 @@ const FormLogin = () => {
     }
 
   return (
-    <div class='flex flex-col items-start h-80 pt-7 justify-start gap-y-3 mt-8 w-80'>
+    <div class='flex flex-col items-start h-80 pt-7 justify-start gap-y-3 mt-8 w-75'>
       <form onSubmit={handleSubmit(onSubmit)} class="flex flex-col gap-y-4 w-full">
         <Input 
             type="text"
@@ -39,8 +39,8 @@ const FormLogin = () => {
                 required: "Password is required",
                 }}
         />
-        <p class={"text-red-500"}>{errors.username?.message}</p>
-        <p class={"text-red-500"}>{errors.password?.message}</p>
+        <p class={"text-red-400 font-bold"}>{errors.username?.message}</p>
+        <p class={"text-red-400 font-bold"}>{errors.password?.message}</p>
         <button type="submit">Login</button>
       </form>
     </div>

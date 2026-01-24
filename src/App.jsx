@@ -4,7 +4,7 @@ import AppRoutes from './routes/AppRoutes'
 function App() {
 
   return (
-    <div class=" app box-border grid gap-3 p-2 w-screen ">
+    <div class=" app box-border grid flex-1 bg-gray-800 rounded">
       <AppRoutes />
    </div>
   )

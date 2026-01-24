@@ -4,6 +4,8 @@ import Register from '../pages/Register.jsx'
 import Dashboard from '../pages/Dashboard.jsx'
 import NotFound from '../pages/NotFound.jsx'
 import PrivateRoute from './PrivateRoute.jsx'
+import Devices from '../pages/Devices.jsx'
+
 
 const AppRoutes = () => {
   return (
@@ -13,7 +15,11 @@ const AppRoutes = () => {
             <Route path="/dashboard" element={
               <PrivateRoute>
                 <Dashboard />
-              </PrivateRoute>} />
+
+              </PrivateRoute>}>
+                <Route path="devices" element={<Devices />} />
+              </Route>
+
             <Route path="*" element={<NotFound />} />
         </Routes>
   )
