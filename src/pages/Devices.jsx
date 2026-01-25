@@ -64,14 +64,14 @@ const Devices = () => {
                 {
                     (!addDevice) ? 
                     <div className="w-full">
-                        <div className="bg-gradient-to-br from-white to-slate-50 border-2 border-slate-200 rounded-2xl shadow-xl p-12 md:p-14 lg:p-16">
+                        <div className="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl shadow-xl p-12 md:p-14 lg:p-16">
                             {/* Header Section */}
-                            <div className="mb-14 pb-12 border-b-2 border-slate-300">
+                            <div className="mb-14 pb-12 border-b border-slate-700">
                                 <div className="flex items-center gap-5 mb-5">
                                   <span className="text-5xl lg:text-6xl">💻</span>
-                                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight">Mis Dispositivos</h2>
+                                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight">Mis Dispositivos</h2>
                                 </div>
-                                <p className="text-slate-700 text-base md:text-lg lg:text-xl font-bold ml-20">Gestiona y controla todos tus dispositivos en una única plataforma</p>
+                                <p className="text-slate-300 text-base md:text-lg lg:text-xl font-bold ml-20">Gestiona y controla todos tus dispositivos en una única plataforma</p>
                             </div>
 
                             {devices.length === 0 ? (
@@ -83,28 +83,28 @@ const Devices = () => {
                             ) : (
                                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                                     {devices.map((device) => (
-                                        <div key={device.id_device} className="bg-gradient-to-br from-white to-slate-50 border-2 border-slate-300 rounded-2xl p-9 md:p-11 lg:p-13 hover:shadow-2xl hover:border-blue-500 transition-all duration-300 flex flex-col h-full group hover:-translate-y-1">
+                                        <div key={device.id_device} className="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-9 md:p-11 lg:p-13 hover:shadow-2xl hover:border-blue-400 transition-all duration-300 flex flex-col h-full group hover:-translate-y-1">
                                             {/* Card Header */}
-                                            <div className="mb-10 pb-8 border-b-2 border-slate-300 group-hover:border-blue-300">
+                                            <div className="mb-10 pb-8 border-b border-slate-700 group-hover:border-blue-400">
                                                 <div className="flex items-center justify-between mb-5">
                                                     <span className="text-5xl lg:text-6xl">🖥️</span>
-                                                    <span className="text-xs md:text-sm font-black text-blue-700 bg-gradient-to-r from-blue-100 to-blue-50 px-5 py-2.5 rounded-lg uppercase tracking-widest border-2 border-blue-300">ID: {device.id_device}</span>
+                                                    <span className="text-xs md:text-sm font-black text-blue-400 bg-gradient-to-r from-blue-900 to-blue-800 px-5 py-2.5 rounded-lg uppercase tracking-widest">ID: {device.id_device}</span>
                                                 </div>
                                             </div>
 
                                             {/* Card Content */}
                                             <div className="space-y-8 mb-12 flex-1">
                                                 <div>
-                                                    <label className="text-xs md:text-sm font-black text-slate-700 uppercase tracking-widest">Tipo de Dispositivo</label>
-                                                    <p className="text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 mt-2.5">{device.type_device || 'N/A'}</p>
+                                                    <label className="text-xs md:text-sm font-black text-slate-400 uppercase tracking-widest">Tipo de Dispositivo</label>
+                                                    <p className="text-2xl md:text-3xl lg:text-4xl font-black text-white mt-2.5">{device.type_device || 'N/A'}</p>
                                                 </div>
                                                 <div>
-                                                    <label className="text-xs md:text-sm font-black text-slate-700 uppercase tracking-widest">Marca</label>
-                                                    <p className="text-lg md:text-xl lg:text-2xl font-bold text-slate-800 mt-2">⭐ {device.brand}</p>
+                                                    <label className="text-xs md:text-sm font-black text-slate-400 uppercase tracking-widest">Marca</label>
+                                                    <p className="text-lg md:text-xl lg:text-2xl font-bold text-slate-100 mt-2">⭐ {device.brand}</p>
                                                 </div>
                                                 <div>
-                                                    <label className="text-xs md:text-sm font-black text-slate-700 uppercase tracking-widest">Modelo</label>
-                                                    <p className="text-lg md:text-xl lg:text-2xl font-bold text-slate-800 mt-2">{device.model_device}</p>
+                                                    <label className="text-xs md:text-sm font-black text-slate-400 uppercase tracking-widest">Modelo</label>
+                                                    <p className="text-lg md:text-xl lg:text-2xl font-bold text-slate-100 mt-2">{device.model_device}</p>
                                                 </div>
                                             </div>
 
