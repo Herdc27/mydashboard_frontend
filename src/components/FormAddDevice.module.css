@@ -3,5 +3,5 @@
 }
 
 .formAddDevice input::placeholder {
-    text-align: right;
+    text-align: left;
 }
