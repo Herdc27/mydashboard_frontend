@@ -10,10 +10,13 @@ const Dashboard = () => {
     <div class="flex flex-col items-center gap-y-6 pt-10">
       <h1 class="text-7xl font-bold">Dashboard</h1>
       <p>Welcome to your dashboard!</p>
-      <section class="grid grid-rows-1 grid-cols-1 w-full gap-y-6 overflow-auto h-90 ">
+      <section class="grid grid-rows-1 grid-cols-1 w-full gap-y-6 overflow-auto h-90 shadow-[0_4px_10px_rgba(0,0,0,0.4)]">
         <Devices  />
       </section>
-      <button class='w-40 rounded-md h-10 bg-orange-500/40 mx-10 hover:bg-red-500 text-white' onClick={logout}>Logout</button>
+      <footer class="w-full flex justify-end items-end mt-5 shadow-2xl rounded-md">
+        <button class='w-20 rounded-md h-10 bg-orange-500/20 mx-10 hover:bg-red-500 text-white' onClick={logout}>Logout</button>
+
+      </footer>
     </div>
   )
 }

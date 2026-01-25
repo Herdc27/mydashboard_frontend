@@ -1,10 +1,27 @@
 import Input from './Input.jsx'
 import { set, useForm  } from 'react-hook-form'
 import { addDevice } from '../api/devices.service.js';
+import styles from './FormAddDevice.module.css'
+import { useEffect, useRef } from 'react';
 
 
-const FormAddDevice = ({ setAddDevice } ) => {
+
+const FormDevice = ({ setAddDevice, selectedDevice, setSelectedDevice, onSubmitRef } ) => {
     const { register, reset, handleSubmit, formState: { errors} } = useForm({mode: 'onBlur'});
+    const formRef = useRef(null);
+
+    useEffect(() => {
+        if (selectedDevice) {
+            reset({
+                type_device: selectedDevice.type_device,
+                brand: selectedDevice.brand,
+                model_device: selectedDevice.model_device,
+                serie_imei: selectedDevice.serie_imei,
+                purchase_date: selectedDevice.purchase_date,
+                purchase_value: selectedDevice.purchase_value
+            });
+        }
+    }, [selectedDevice, reset]);
 
 
 
@@ -17,7 +34,7 @@ const FormAddDevice = ({ setAddDevice } ) => {
                 alert("Dispositivo creado exitosamente");
                 reset()
                 setAddDevice(false)
-                // toogleAddDevice();
+                setSelectedDevice(null)
             } else {
                 alert("Error al crear el dispositivo");
             }
@@ -27,9 +44,25 @@ const FormAddDevice = ({ setAddDevice } ) => {
         }
     }
 
+    // Guardar la función de submit manejada por react-hook-form
+    const onSubmitHandler = handleSubmit(onSubmit);
+
+    useEffect(() => {
+        if (onSubmitRef) {
+            onSubmitRef.current = onSubmitHandler;
+        }
+    }, [onSubmitHandler, onSubmitRef]);
+
+    const handleCancel = () => {
+        setAddDevice(false);
+        setSelectedDevice(null);
+        reset();
+    }
+
   return (
     <div class='overflow-auto hide-scrollbar space-y-2 bg-gray-800 p-4 gap-y-2 rounded-xl shadow-md  align-center flex flex-col items-center box-border'>
-      <form onSubmit={handleSubmit(onSubmit)} class="flex flex-col gap-y-4 w-3/3">
+      <h2 className="text-white text-2xl font-bold">{selectedDevice ? 'Detalle del Dispositivo' : 'Agregar Dispositivo'}</h2>
+      <form ref={formRef} onSubmit={onSubmitHandler} className={`flex flex-col gap-y-4 w-3/3 ${styles.formAddDevice}`}>
         <Input 
             type="text"
             name="type_device"
@@ -99,10 +132,9 @@ const FormAddDevice = ({ setAddDevice } ) => {
         
         <p class={"text-red-400 font-bold"}>{errors.username?.message}</p>
         <p class={"text-red-400 font-bold"}>{errors.password?.message}</p>
-        <button type="submit">enviar</button>
       </form>
     </div>
   )
 }
 
-export default FormAddDevice
+export default FormDevice

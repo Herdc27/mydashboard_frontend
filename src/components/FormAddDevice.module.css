@@ -1,0 +1,7 @@
+.formAddDevice input {
+    text-align: right !important;
+}
+
+.formAddDevice input::placeholder {
+    text-align: right;
+}
