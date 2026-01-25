@@ -29,3 +29,17 @@ export const addDevice = async (token, device) => {
         throw err;
     }
 }
+export const deleteDevice = async (token, deviceId) => {
+    try {
+        const response = await apiClient.delete(`/api/v1/devices/${deviceId}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+        return response.data;
+    } catch (error) {
+        const errorMessage = error.response?.data?.message || error.message || 'Error deleting device';
+        const err = new Error(errorMessage);
+        throw err;
+    }
+}
