@@ -2,7 +2,7 @@ import Input from "./Input.jsx";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../contexts/AuthContext.jsx";
 
-const FormLogin = () => {
+const FormLogin = ({ className }) => {
   const {
     register,
     handleSubmit,
@@ -19,63 +19,74 @@ const FormLogin = () => {
   };
 
   return (
-    <div className="w-4/5 mb-10 ">
+    <div className={`w-full flex flex-col gap-5 ${className} `}>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="flex flex-col gap-9 md:gap-10 lg:gap-11  rounded-2xl p-10 md:p-12 lg:p-14"
+        className={`flex flex-col gap-6 ${className}`}
       >
-        {/* Input Group with Icons */}
-        <div>
-          <div className="flex items-start gap-4 mb-1">
-            <span className="text-blue-400 text-2xl mt-1">👤</span>
+        <div className="space-y-5">
+          <div className="group flex flex-col gap-2 p-10">
+            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-indigo-400">
+              User Identity
+            </label>
             <Input
               type="text"
               name="username"
               bond="user-login"
-              label="Usuario"
-              placeholder="Ingresa tu usuario"
+              placeholder="Username or email"
               register={register}
-              validations={{ required: "Usuario es requerido" }}
+              validations={{ required: "Username required" }}
               error={errors.username}
+              icon="👤"
             />
           </div>
-        </div>
 
-        {/* Password Input Group */}
-        <div>
-          <div className="flex items-start gap-4 mb-1">
-            <span className="text-indigo-400 text-2xl mt-1">🔐</span>
+          <div className="group flex flex-col gap-2 ">
+            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-indigo-400">
+              Access Key
+            </label>
             <Input
               type="password"
               name="password"
               bond="password-login"
-              label="Contraseña"
-              placeholder="Ingresa tu contraseña"
+              placeholder="••••••••••••"
               register={register}
               validations={{
-                required: "Contraseña es requerida",
+                required: "Password required",
               }}
               error={errors.password}
+              icon="🔐"
             />
           </div>
         </div>
 
-        {/* Submit Button */}
         <button
           type="submit"
-          className="w-full mt-10 md:mt-12 px-8 py-5 md:py-5.5 lg:py-6 bg-gradient-to-r from-blue-600 via-blue-600 to-cyan-600 hover:from-blue-700 hover:via-blue-700 hover:to-cyan-700 text-white font-black text-base md:text-lg lg:text-xl rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95 uppercase tracking-wide flex items-center justify-center gap-3"
+          className="w-full mt-4 group relative flex items-center justify-center p-0.5 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(79,250,229,0.4)]"
         >
-          <span className="text-2xl">▶</span> Ingresar
+          <div className="absolute inset-0 bg-gradient-to-r from-black-500 via-green-500 hover:text-black-500 to-black-500 animate-gradient-x" />
+          <div className="relative w-full bg-zinc-900 group-hover:bg-transparent transition-colors duration-300 py-4 rounded-[14px] flex items-center justify-center gap-3">
+            <span className="text-green-600 group-hover:text-black font-bold text-sm uppercase tracking-[0.2em]">
+              Initialize Access
+            </span>
+            <span className="text-green-400  group-hover:text-black transition-colors transform group-hover:translate-x-1">
+              →
+            </span>
+          </div>
         </button>
 
-        {/* Divider */}
-        <div className="relative py-3">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-700"></div>
+        <div className="flex flex-col gap-4 mt-2">
+          <div className="flex items-center gap-4">
+            <div className="h-[1px] flex-1 bg-zinc-800" />
+            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-medium">Security Verified</span>
+            <div className="h-[1px] flex-1 bg-zinc-800" />
+          </div>
+          
+          <div className="flex justify-center gap-6">
+             <button type="button" className="text-[10px] text-zinc-500 hover:text-indigo-400 transition-colors uppercase tracking-tight">Forgot Key?</button>
+             <button type="button" className="text-[10px] text-zinc-500 hover:text-indigo-400 transition-colors uppercase tracking-tight">Request Access</button>
           </div>
         </div>
-
-        {/* Security Info */}
       </form>
     </div>
   );

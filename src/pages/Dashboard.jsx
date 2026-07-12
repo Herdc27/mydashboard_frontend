@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext.jsx";
 import Devices from "./Devices.jsx";
+import NavbarDash from "../components/NavbarDash/NavbarDash.jsx";
 
 const Dashboard = () => {
   const { logout } = useAuth();
@@ -12,8 +13,8 @@ const Dashboard = () => {
         <div className="w-1/2 max-w-9xl  px-4 sm:px-6 lg:px-8 py-7 md:py-9 lg:py-10">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-10">
             <div className="flex-1">
-              <div className="flex items-404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040center gap-6 mb-5">
-                <div className="w-16 h-404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040404040 md:w-18 md:h-18 lg:w-20 lg:h-20 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 rounded-2xl lg:rounded-3xl flex items-center justify-center shadow-2xl border-3 border-blue-400">
+              <div className="flex items-center gap-6 mb-5">
+                <div className="w-16 h-40 md:w-18 md:h-18 lg:w-20 lg:h-20 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-700 rounded-2xl lg:rounded-3xl flex items-center justify-center shadow-2xl border-3 border-blue-400">
                   <span className="text-4xl md:text-5xl lg:text-6xl">📊</span>
                 </div>
                 <div>
@@ -21,10 +22,8 @@ const Dashboard = () => {
                     DevHub
                   </h1>
                 </div>
+              <NavbarDash />
               </div>
-              <p className="text-blue-300 text-sm md:text-base lg:text-lg font-black uppercase tracking-widest ml-24">
-                🚀 Gestión profesional de dispositivos
-              </p>
             </div>
             <button
               onClick={logout}
