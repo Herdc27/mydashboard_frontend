@@ -20,7 +20,7 @@ const Input = ({
           </div>
         )}
         <input
-          className={` ${icon ? "pl-14" : "px-6"} py-4 bg-zinc-950/40 border border-white/5 group-focus-within:border-indigo-500/50 rounded-2xl text-zinc-100 text-base font-medium placeholder:text-zinc-600 outline-none transition-all duration-300 group-focus-within:bg-zinc-950 group-focus-within:shadow-[0_0_20px_rgba(79,70,229,0.05)] ${className}`}
+          className={` ${icon ? "pl-14" : "px-6"} py-4 bg-zinc-950/40 border border-white/5 group-focus-within:border-#028200-300/60 rounded-2xl text-zinc-100 text-base font-medium placeholder:text-zinc-600 outline-none transition-all duration-300 group-focus-within:bg-zinc-950 group-focus-within:shadow-[0_0_20px_rgba(70, 229, 70, 0.05)] ${className}`}
           type={type}
           placeholder={placeholder}
           name={name}

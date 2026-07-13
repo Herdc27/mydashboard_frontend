@@ -14,10 +14,10 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
       <nav className="h-full flex items-center justify-between">
         <button
           type="button"
-          className={`flex-1 flex items-center justify-center h-full rounded-full transition-all duration-500 ${
+          className={`flex-1 flex items-center justify-center h-full rounded-full transition-start duration-500 ${
             isHomeActive 
-              ? "bg-zinc-800 text-green-400 shadow-lg shadow-black/50" 
-              : "text-green-600 hover:text-green-400"
+              ? "bg-zinc-900 text-green-400 shadow-sm shadow-green-700/40 transitio-all duration-200 shadow-black/50" 
+              : "text-green-600 hover:text-green-600 transition-all duration-200"
           }`}
           onMouseEnter={() => setHomeHovered(true)}
           onMouseLeave={() => setHomeHovered(false)}
@@ -25,17 +25,21 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
         >
           <Home
             weight={isHomeActive ? "Filled" : "Regular"}
-            color={homeHovered || isHomeActive ? "#329a10ff" : "currentColor"}
-            className="w-5 h-5 transition-all duration-300 transform active:scale-90"
+            color={homeHovered || isHomeActive ? "green" : "gray"}
+            className={`w-5 h-5 transition-all duration-300 border-text md transform active:scale-90 ${
+              isHomeActive
+              ? "rounded-md shadow-xl shadow-white/20"
+              : "shadow-sm shadow-transparent"
+            }`}
           />
         </button>
 
         <button
           type="button"
-          className={`flex-1 flex items-center justify-center h-full rounded-full transition-all duration-500 ${
+          className={`flex-1 flex items-center justify-center h-full rounded-full transition-start duration-500   ${
             isUserActive 
-              ? "bg-zinc-800 text-green-400 shadow-lg shadow-black/50" 
-              : "text-green-600 hover:text-green-400"
+              ? "bg-zinc-900 text-green-400 shadow-sm shadow-green-700/40 transitio-all duration-200 shadow-black/50" 
+              : "text-green-600 hover:text-green-600  transition-all duration-200"
           }`}
           onMouseEnter={() => setUserHovered(true)}
           onMouseLeave={() => setUserHovered(false)}
@@ -43,8 +47,12 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
         >
           <User
             weight={isUserActive ? "Filled" : "Regular"}
-            color={userHovered || isUserActive ? "#329a10ff" : "currentColor"}
-            className="w-5 h-5 transition-all duration-300 transform active:scale-90"
+            color={userHovered || isUserActive ? "green" : "gray"}
+            className={`w-5 h-5 transition-all duration-300  transform active:scale-90 ${
+              isUserActive
+              ? "rounded-md shadow-xl shadow-white/20"
+              : "shadow-sm "
+            }`}
           />
         </button>
       </nav>

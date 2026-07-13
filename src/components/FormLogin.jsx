@@ -26,7 +26,7 @@ const FormLogin = ({ className }) => {
       >
         <div className="space-y-5 flex flex-col gap-5 ">
           <div className="group flex flex-col gap-5 p-10">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-indigo-400">
+            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-green-400">
               User Identity
             </label>
             <Input
@@ -42,7 +42,7 @@ const FormLogin = ({ className }) => {
           </div>
 
           <div className="group flex flex-col gap-2 ">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-indigo-400">
+            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-green-400">
               Access Key
             </label>
             <Input

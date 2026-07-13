@@ -3,7 +3,7 @@ import FormLogin from "../components/FormLogin";
 import NavbarDash from "../components/NavbarDash/NavbarDash";
 
 const Login = () => {
-  const [activeTab, setActiveTab] = useState("user");
+  const [activeTab, setActiveTab] = useState("home");
 
   return (
     <div className="login min-h-screen w-full flex flex-col items-center justify-center bg-[#050505] relative overflow-hidden px-4 py-12">
@@ -40,7 +40,7 @@ const Login = () => {
               </div>
             </div>
           ) : (
-            <div className="relative w-full p-5 bg-zinc-900/40 backdrop-blur-2xl border border-white/5 rounded-[2.5rem] p-12 text-center shadow-2xl transition-all duration-500 h-full flex flex-col items-center justify-center gap-4">
+            <div className="w-full p-5    p-12 text-center  transition-all duration-500 h-full flex flex-col items-center justify-center gap-4">
               <div className=" p-5 m-y-5 w-20 h-20 rounded-full bg-zinc-800/50 flex items-center justify-center text-3xl">
                 🏠
               </div>
