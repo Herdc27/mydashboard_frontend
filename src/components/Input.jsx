@@ -9,10 +9,10 @@ const Input = ({
   placeholder,
   error,
   icon,
-  className = "",
+  className = "gap-5",
 }) => {
   return (
-    <div className="flex flex-col gap-2 w-full group p-5">
+    <div className="flex flex-col gap-5 w-full group p-10 ">
       <div className="grid grid-cols-[1fr_5fr] gap-2 justify-between ">
         {icon && (
           <div className="col-span-1  text-xl opacity-40 group-focus-within:opacity-100 transition-all duration-300 pointer-events-none z-10">

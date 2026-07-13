@@ -16,8 +16,8 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
           type="button"
           className={`flex-1 flex items-center justify-center h-full rounded-full transition-all duration-500 ${
             isHomeActive 
-              ? "bg-zinc-800 text-indigo-400 shadow-lg shadow-black/50" 
-              : "text-zinc-600 hover:text-zinc-400"
+              ? "bg-zinc-800 text-green-400 shadow-lg shadow-black/50" 
+              : "text-green-600 hover:text-green-400"
           }`}
           onMouseEnter={() => setHomeHovered(true)}
           onMouseLeave={() => setHomeHovered(false)}
@@ -25,7 +25,7 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
         >
           <Home
             weight={isHomeActive ? "Filled" : "Regular"}
-            color={homeHovered || isHomeActive ? "#6366f1" : "currentColor"}
+            color={homeHovered || isHomeActive ? "#329a10ff" : "currentColor"}
             className="w-5 h-5 transition-all duration-300 transform active:scale-90"
           />
         </button>
@@ -34,8 +34,8 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
           type="button"
           className={`flex-1 flex items-center justify-center h-full rounded-full transition-all duration-500 ${
             isUserActive 
-              ? "bg-zinc-800 text-indigo-400 shadow-lg shadow-black/50" 
-              : "text-zinc-600 hover:text-zinc-400"
+              ? "bg-zinc-800 text-green-400 shadow-lg shadow-black/50" 
+              : "text-green-600 hover:text-green-400"
           }`}
           onMouseEnter={() => setUserHovered(true)}
           onMouseLeave={() => setUserHovered(false)}
@@ -43,7 +43,7 @@ function NavbarDash({ activeTab, onSelectHome, onSelectUser }) {
         >
           <User
             weight={isUserActive ? "Filled" : "Regular"}
-            color={userHovered || isUserActive ? "#6366f1" : "currentColor"}
+            color={userHovered || isUserActive ? "#329a10ff" : "currentColor"}
             className="w-5 h-5 transition-all duration-300 transform active:scale-90"
           />
         </button>

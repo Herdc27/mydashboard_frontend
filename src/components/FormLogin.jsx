@@ -19,13 +19,13 @@ const FormLogin = ({ className }) => {
   };
 
   return (
-    <div className={`w-full flex flex-col gap-5 ${className} `}>
+    <div className={`w-full m-5 flex flex-col gap-5 ${className} `}>
       <form
         onSubmit={handleSubmit(onSubmit)}
         className={`flex flex-col gap-6 ${className}`}
       >
-        <div className="space-y-5">
-          <div className="group flex flex-col gap-2 p-10">
+        <div className="space-y-5 flex flex-col gap-5 ">
+          <div className="group flex flex-col gap-5 p-10">
             <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-indigo-400">
               User Identity
             </label>
