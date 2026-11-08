@@ -2,11 +2,20 @@ import Input from "./Input.jsx";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../contexts/AuthContext.jsx";
 
-const FormLogin = ({ className }) => {
+const Field = ({ label, children }) => (
+  <div className="group flex flex-col gap-2">
+    <span className="ml-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-400 transition-colors duration-200 group-focus-within:text-emerald-400">
+      {label}
+    </span>
+    {children}
+  </div>
+);
+
+const FormLogin = ({ className = "" }) => {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm({ mode: "onBlur" });
   const { login } = useAuth();
 
@@ -19,72 +28,78 @@ const FormLogin = ({ className }) => {
   };
 
   return (
-    <div className={`w-full m-5 flex flex-col gap-5 ${className} `}>
+    <div className={`mx-auto w-full max-w-sm ${className}`}>
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className={`flex flex-col gap-6 ${className}`}
+        noValidate
+        className="flex flex-col gap-7"
       >
-        <div className="space-y-5 flex flex-col gap-5 ">
-          <div className="group flex flex-col gap-5 p-10">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-green-400">
-              User Identity
-            </label>
+        <div className="flex flex-col gap-5">
+          <Field label="User Identity">
             <Input
               type="text"
               name="username"
               bond="user-login"
               placeholder="Username or email"
+              autoComplete="username"
               register={register}
               validations={{ required: "Username required" }}
               error={errors.username}
               icon="👤"
             />
-          </div>
+          </Field>
 
-          <div className="group flex flex-col gap-2 ">
-            <label className="text-xs font-bold text-zinc-400 uppercase tracking-widest ml-1 transition-colors group-focus-within:text-green-400">
-              Access Key
-            </label>
+          <Field label="Access Key">
             <Input
               type="password"
               name="password"
               bond="password-login"
               placeholder="••••••••••••"
+              autoComplete="current-password"
               register={register}
-              validations={{
-                required: "Password required",
-              }}
+              validations={{ required: "Password required" }}
               error={errors.password}
               icon="🔐"
             />
-          </div>
+          </Field>
         </div>
 
         <button
           type="submit"
-          className="w-full mt-4 group relative flex items-center justify-center p-0.5 rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(79,250,229,0.4)]"
+          disabled={isSubmitting}
+          className="group relative mt-1 flex w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-emerald-500 via-emerald-400 to-teal-400 px-6 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-emerald-950 shadow-[0_12px_32px_-12px_rgba(16,185,129,0.85)] ring-1 ring-inset ring-white/25 transition-all duration-300 hover:brightness-110 hover:shadow-[0_16px_44px_-12px_rgba(16,185,129,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300/70 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-black-500 via-green-500 hover:text-black-500 to-black-500 animate-gradient-x" />
-          <div className="relative w-full bg-zinc-900 group-hover:bg-transparent transition-colors duration-300 py-4 rounded-[14px] flex items-center justify-center gap-3">
-            <span className="text-green-600 group-hover:text-black font-bold text-sm uppercase tracking-[0.2em]">
-              Initialize Access
-            </span>
-            <span className="text-green-400  group-hover:text-black transition-colors transform group-hover:translate-x-1">
-              →
-            </span>
-          </div>
+          <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/40 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+          <span className="relative">
+            {isSubmitting ? "Verificando…" : "Initialize Access"}
+          </span>
+          <span className="relative transition-transform duration-300 group-hover:translate-x-1">
+            →
+          </span>
         </button>
 
-        <div className="flex flex-col gap-4 mt-2">
+        <div className="flex flex-col gap-4">
           <div className="flex items-center gap-4">
-            <div className="h-[1px] flex-1 bg-zinc-800" />
-            <span className="text-[10px] text-zinc-500 uppercase tracking-widest font-medium">Security Verified</span>
-            <div className="h-[1px] flex-1 bg-zinc-800" />
+            <div className="h-px flex-1 bg-gradient-to-r from-transparent to-zinc-800" />
+            <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-600">
+              Security Verified
+            </span>
+            <div className="h-px flex-1 bg-gradient-to-l from-transparent to-zinc-800" />
           </div>
-          
+
           <div className="flex justify-center gap-6">
-             <button type="button" className="text-[10px] text-zinc-500 hover:text-indigo-400 transition-colors uppercase tracking-tight">Forgot Key?</button>
-             <button type="button" className="text-[10px] text-zinc-500 hover:text-indigo-400 transition-colors uppercase tracking-tight">Request Access</button>
+            <button
+              type="button"
+              className="text-[10px] uppercase tracking-tight text-zinc-500 transition-colors duration-200 hover:text-emerald-400"
+            >
+              Forgot Key?
+            </button>
+            <button
+              type="button"
+              className="text-[10px] uppercase tracking-tight text-zinc-500 transition-colors duration-200 hover:text-emerald-400"
+            >
+              Request Access
+            </button>
           </div>
         </div>
       </form>
@@ -93,3 +108,4 @@ const FormLogin = ({ className }) => {
 };
 
 export default FormLogin;
+
